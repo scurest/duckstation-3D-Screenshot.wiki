@@ -62,14 +62,14 @@ Solutions:
 
 IDEA: Detect probable sprites by their being perfect rectangles in screen/UV space, flag in the OBJ for quick review.
 
-### Unsolved Problem: VRAM updates
+### Unsolved Problem: Mid-frame VRAM updates
 
 Textures are currently dumped using the content of VRAM at the end of the frame.
 Games that upload to VRAM mid-frame or use render-to-texture techniques will have wrong textures.
 
 TODO: examples
 
-PROGNOSIS: No conceptual obstacles, just seems like a pain to implement.
+PROGNOSIS: No conceptual obstacles, just a pain to implement.
 
 ### Unsolved Problem: GTE outputs and GPU inputs "out of phase"
 
