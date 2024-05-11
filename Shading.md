@@ -1,0 +1,103 @@
+This is a summary of what you need to know to shade PS1 models.
+It also explains how we represent PS1 models in OBJ/MTL.
+
+My reference for this is DuckStation's [`ShadePixel` function](https://github.com/stenzek/duckstation/blob/7626a9bf9c63dbdd578c88231bd7982ac10c8f8a/src/core/gpu_sw_backend.cpp#L78).
+Also the [PlayStation specification](https://psx-spx.consoledev.net/graphicsprocessingunitgpu) documents.
+
+## Vertex colors
+
+Every vertex has an RGB vertex color.
+
+Polys can be either textured or untextured.
+For textured polys, the vertex color is combined with the texture color using the formula
+
+```
+2 * TextureColor * VertexColor
+```
+
+The vertex color #808080 is "fully bright" in the sense that it does not change the texture color.
+Vertex colors above this will brighten the texture; colors below it will darken it.
+
+![](imgs/vertex-color-example.jpg)
+
+Note that this is different than the more common `TextureColor * VertexColor` formula, which only allows darkening.
+
+(Note: If using a linear-light color space (Blender), use `4.6325 * TextureColor * VertexColor` instead.)
+
+## Semitransparency
+
+Semitransparency is a feature where the color of the fragment being drawn, the foreground `F`, is combined with the color of the background behind it, `B`, instead of simply replacing it.
+
+There are four semitransparency modes:
+
+* **B/2 + F/2**
+
+  This is the same as normal alpha-over with 50% opacity.
+  Used for translucent surfaces, like water or colored glass.
+* **B + F**
+
+  Brightens the background.
+  Used for fire, light, and glowy magic effects.
+* **B - F**
+
+  Darkens the background.
+  Used for shadows, darkness magic, and fade-to-black screen effects.
+* **B + F/4**
+
+  Same as B + F, but less bright.
+
+Semitransparency is enabled by a semitranparent bit stored on each polygon.
+
+For textures, each texel also has a semitransparent bit.
+For textured polys, semitransparency is enabled for a fragment ONLY if BOTH the poly's semitransparent bit AND the texel's semitransparent bit are set.
+
+(Note that there is no alpha channel on the PS1, either for textures or for vertex colors.)
+
+## Transparent black
+
+In addition to, and separate from, semitransparency, for textured polys only, if the texel color for a fragment is black with the semitransparent bit clear, that fragment is immediately discarded.
+That is, black with semitransparent bit clear is always treated as fully transparent.
+
+## Summary of PS1 transparency
+
+```text
+if poly is textured
+    if texel color is black and texel's semitransparent bit is clear
+        discard (do not draw)
+    else if both poly's and texel's semitransparent bits are set
+        draw semitransparent
+    else
+        draw normal
+    end
+else if poly is untextured
+    if poly's semitransparent bit is set
+        draw semitransparent
+    else
+        draw normal
+    end
+end
+```
+
+## Conversion to OBJ/MTL
+
+Our philosophy is to represent models in OBJ in a way that will look as accurate as possible in a generic OBJ loader (eg. converting PS1 transparency to standard alpha blending), while still exposing all information necessary for PS1-accurate rendering to anyone who cares to consume it.
+
+1. Vertex colors are written at the end of vertex lines as `v x y z r g b`, following a [common extension to the OBJ format](https://paulbourke.net/dataformats/obj/colour.html).
+2. Textures always have Alpha = 0% wherever there was transparent black.
+3. For semitransparent polys, the semitransparency mode is written in the material name (eg `usemtl B/2+F/2,...`).
+   The texture will have Alpha = 50% wherever the semitransprent bit was set.
+   This is accurate for B/2 + F/2 mode, but will be wrong for other modes.
+4. For non-semitransparent polys, the texture will have Alpha = 100% everywhere except where there was transparent black.
+
+Note that (3) and (4) together mean we may need _two_ versions of a texture: one to use for non-semitransparent polys that ignores the texel's semitransparent bit, and one to use for semitransparent polys, that doesn't.
+
+You can tell which is which by the "t" at the end of the filename for the semitransparent one.
+
+## Note about UVs
+
+Texture coordinates on the PS1 have no subpixel precision.
+That is, we know which texel the UV goes in, but not where in that texel the UV should go.
+
+Our choice is to always put the UV at the exact texel center.
+
+![](imgs/uv-texel-center.png)
