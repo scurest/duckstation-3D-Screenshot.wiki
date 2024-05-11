@@ -1,22 +1,20 @@
-Instruction for DuckStation-3D-Screenshot, a version of the DuckStation PS1 emulator that can save 3D screenshots as OBJ files.
-
 > [!IMPORTANT]
-> PS1 3D ripping is fairly touch-and-go.
-> Expect games not to work, or work imperfectly.  \
-> Btw, if your game doesn't work, tweaking the settings will almost certainly NOT fix it.
+> PS1 model ripping is fairly touch-and-go.
+> Expect games not to work, or work imperfectly.
 
 ## Taking 3D Screenshots
 
-1. Download the [latest release]().
+1. Download the [latest release](https://github.com/scurest/duckstation-3D-Screenshot/releases/tag/latest-3d-screenshot).
    Extract and run the included DuckStation.
-   Do any normal setup (install BIOS files, setup controllers).
-2. Play a game until something you want to shoot is on-screen.
+   Do any normal setup (install BIOS files, configure controllers).
+2. Play a game until something you want to rip is on-screen.
 3. From the top menu, pick **3D Screenshot** ‣ **Show 3D Screenshotter**.
 
-   ![](imgs/instructions-menu.png)
+    ![](imgs/instructions-menu.png)
+
 4. The "3D Screenshot" window will appear in the emulation area. Click **Take Screenshot** in it.
 
-   (Note: Screenshots aren't instantaneous. It needs to warm up for 2-3 frames. So if the game is paused, it won't work until you unpause it.)
+   (Note: Screenshots aren't instantaneous. It needs to warm up for 2-3 frames. So you can't take screenshots while emulation is paused.)
 5. A message should be shown on success.
    The screenshot is saved as an OBJ/MTL file in the folder `<DATA_DIRECTORY>/screenshots_3d/<GAME_NAME>`.
 
@@ -36,4 +34,5 @@ Instruction for DuckStation-3D-Screenshot, a version of the DuckStation PS1 emul
 A freecam is included to pan around the scene, zoom out to get more in view, etc.
 
 From the top menu, pick **3D Screenshot** ‣ **Show Freecam** to show its window.
+(Move it if it's underneath the "3D Screenshot" window.)
 Tick the **Enable** box, then use the sliders to adjust the camera position and rotation.
