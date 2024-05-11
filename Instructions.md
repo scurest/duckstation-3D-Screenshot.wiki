@@ -12,7 +12,7 @@
 
     ![](imgs/instructions-menu.png)
 
-4. The "3D Screenshot" window will appear in the emulation area. Click **Take Screenshot** in it.
+4. The "3D Screenshot" window will appear in the emulation area. Click **Take Screenshot**.
 
    (Note: Screenshots aren't instantaneous. It needs to warm up for 2-3 frames. So you can't take screenshots while emulation is paused.)
 5. A message should be shown on success.
