@@ -9,7 +9,7 @@ Also the [PlayStation specification](https://psx-spx.consoledev.net/graphicsproc
 Every vertex has an RGB vertex color.
 
 Polys can be either textured or untextured.
-For textured polys, the vertex color is combined with the texture color using the formula
+For textured polys, the vertex color is combined with the texture color using the component-wise formula
 
 ```
 2 * TextureColor * VertexColor
@@ -46,7 +46,7 @@ There are four semitransparency modes:
 
   Same as B + F, but less bright.
 
-Semitransparency is enabled by a semitranparent bit stored on each polygon.
+Semitransparency is enabled by a semitransparent bit stored on each polygon.
 
 For textures, each texel also has a semitransparent bit.
 For textured polys, semitransparency is enabled for a fragment ONLY if BOTH the poly's semitransparent bit AND the texel's semitransparent bit are set.
@@ -85,7 +85,7 @@ Our philosophy is to represent models in OBJ in a way that will look as accurate
 1. Vertex colors are written at the end of vertex lines as `v x y z r g b`, following a [common extension to the OBJ format](https://paulbourke.net/dataformats/obj/colour.html).
 2. Textures always have Alpha = 0% wherever there was transparent black.
 3. For semitransparent polys, the semitransparency mode is written in the material name (eg `usemtl B/2+F/2,...`).
-   The texture will have Alpha = 50% wherever the semitransprent bit was set.
+   The texture will have Alpha = 50% wherever the semitransparent bit was set.
    This is accurate for B/2 + F/2 mode, but will be wrong for other modes.
 4. For non-semitransparent polys, the texture will have Alpha = 100% everywhere except where there was transparent black.
 
