@@ -14,11 +14,9 @@
 
 4. The "3D Screenshot" window will appear in the emulation area. Click **Take Screenshot**.
 
-   (Note: Screenshots aren't instantaneous. It needs to warm up for 2-3 frames. So you can't take screenshots while emulation is paused.)
-
     ![](imgs/instructions-screenshot-window.png)
 
-> [!TIP]
+> [!NOTE]
 > Shooting isn't instantaneous, it takes 2-3 frames to warm up before you get the shot. So you can't take screenshots while emulation is paused.
 
 5. A message should be shown on success.
