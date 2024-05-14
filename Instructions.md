@@ -15,6 +15,9 @@
 4. The "3D Screenshot" window will appear in the emulation area. Click **Take Screenshot**.
 
    (Note: Screenshots aren't instantaneous. It needs to warm up for 2-3 frames. So you can't take screenshots while emulation is paused.)
+
+    ![](imgs/instructions-screenshot-window.png)
+
 5. A message should be shown on success.
    The screenshot is saved as an OBJ/MTL file in the folder `<DATA_DIRECTORY>/screenshots_3d/<GAME_NAME>`.
 
@@ -36,3 +39,5 @@ A freecam is included to pan around the scene, zoom out to get more in view, etc
 From the top menu, pick **3D Screenshot** ‣ **Show Freecam** to show its window.
 (Move it if it's underneath the "3D Screenshot" window.)
 Tick the **Enable** box, then use the sliders to adjust the camera position and rotation.
+
+![](imgs/instructions-freecam-window.png)
