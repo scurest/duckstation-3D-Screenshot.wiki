@@ -18,6 +18,9 @@
 
     ![](imgs/instructions-screenshot-window.png)
 
+> [!TIP]
+> Shooting isn't instantaneous, it takes 2-3 frames to warm up before you get the shot. So you can't take screenshots while emulation is paused.
+
 5. A message should be shown on success.
    The screenshot is saved as an OBJ/MTL file in the folder `<DATA_DIRECTORY>/screenshots_3d/<GAME_NAME>`.
 
