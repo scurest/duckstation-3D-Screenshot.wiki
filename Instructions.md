@@ -1,6 +1,6 @@
 > [!IMPORTANT]
 > PS1 model ripping is fairly touch-and-go.
-> Expect games not to work, or work imperfectly.
+> Expect games not to work, or to work imperfectly.
 
 ## Taking 3D Screenshots
 
