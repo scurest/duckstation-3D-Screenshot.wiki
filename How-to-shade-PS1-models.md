@@ -83,15 +83,19 @@ end
 Our philosophy is to represent models in OBJ in a way that will look as accurate as possible in a generic OBJ loader (eg. converting PS1 transparency to standard alpha blending), while still exposing all information necessary for PS1-accurate rendering to anyone who cares to consume it.
 
 1. Vertex colors are written at the end of vertex lines as `v x y z r g b`, following a [common extension to the OBJ format](https://paulbourke.net/dataformats/obj/colour.html).
-2. Textures always have Alpha = 0% wherever there was transparent black.
-3. For semitransparent polys, the semitransparency mode is written in the material name (eg `usemtl B/2+F/2,...`).
-   The texture will have Alpha = 50% wherever the semitransparent bit was set.
-   This is accurate for B/2 + F/2 mode, but will be wrong for other modes.
-4. For non-semitransparent polys, the texture will have Alpha = 100% everywhere except where there was transparent black.
+2. Textures have Alpha = 0% wherever there was transparent black.
+3. For semitransparent polys, the semitransparency mode they use is written in the material name (eg `usemtl B/2+F/2,...`).
+3. The model has Alpha = 50% wherever semitransparency was enabled.
+    This will look correct for B/2 + F/2 mode.
+    Other modes can't be represented correctly in OBJ/MTL, but you will be able to tell it should be semitransparent from the fact it has Alpha = 50% and can look up the intended mode in the material name.
+    1. For untextured polys, Alpha = 50% is set with `d 0.5` in the MTL file.
+    2. For textured polys, Alpha = 50% is set in the alpha channel of the texture.
 
-Note that (3) and (4) together mean we may need _two_ versions of a texture: one to use for non-semitransparent polys that ignores the texel's semitransparent bit, and one to use for semitransparent polys, that doesn't.
+        Note that because semitransparency needs to be enabled both by the poly and by the texel, we may need _two_ versions of a texture: one to use for non-semitransparent polys that ignores the texel's semitransparent bit, and one to use for semitransparent polys, that doesn't.
 
-You can tell which is which by the "t" at the end of the filename for the semitransparent one.
+        You can recognize the one for semitransparent polys from the filename.
+        It ends with a "t".
+        
 
 ## Note about UVs
 
