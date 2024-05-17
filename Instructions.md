@@ -32,6 +32,23 @@
 
    ![](imgs/instructions-blender-fixed-shaders.jpg)
 
+## Using PGXP Mode
+
+PGXP is a feature for PS1 emulators that ferries information about the 3D scene to the PS1 GPU, where it can be used for rendering enhacements like perspective-correct texture mapping.
+We can exploit this to bring us the 3D information we need to make a screenshot.
+
+> [!TIP]
+> PGXP is much smarter than the screenshotter.
+> You should definitely try this option if your game isn't working.
+
+To use it, PGXP must first be enabled. Open **Settings** ‣ **Enhancements**, and turn on **PGXP** ‣ **Geometry Correction**.
+For best results, you probably also want **CPU Mode (Very Slow)**.
+
+![](imgs/instructions-pgxp.png)
+
+When PGXP is on, "(currently ON)" should be shown in the 3D Screenshot window next to the "Use PGXP" option.
+
+Turn on **Use PGXP** to use it.
 
 ## Using the Freecam
 
