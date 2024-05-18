@@ -38,8 +38,8 @@ PGXP is a feature for PS1 emulators that ferries information about the 3D scene 
 We can exploit this to bring us the 3D information we need to make a screenshot.
 
 > [!TIP]
-> PGXP is much smarter than the screenshotter.
-> You should definitely try this option if your game isn't working.
+> PGXP is much smarter than the regular screenshotter!
+> You should **definitely** try this option if your game isn't working.
 
 To use it, PGXP must first be enabled. Open **Settings** ‣ **Enhancements**, and turn on **PGXP** ‣ **Geometry Correction**.
 For best results, you probably also want **CPU Mode (Very Slow)**.
