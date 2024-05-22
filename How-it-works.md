@@ -33,28 +33,32 @@ So we can screw up the 2D frame as much as we want as long as we gets lots of go
 
 ### Solved Problem: Backface Culling
 
-**Disable Culling option**
-
 Normally polys which are back-facing or zero-size in screen space are culled before they ever make it to the GPU.
 This means 3D screenshots would only contain the camera-facing side of the scene.
 
 ![](imgs/backfaces-culled-example.jpg)
 
-The actual cull test is done by game code, but fortunately it is based on the sign of a determinant computed on the GTE (NCLIP operation).
-Most games cull when this sign is non-positive, so we can disable culling by hooking into this computation and forcing the sign to +.
+The actual cull test is done by game code, but fortunately it is based on the sign of an [NCLIP test](https://psx-spx.consoledev.net/geometrytransformationenginegte/#cop2-1400006h-8-cycles-nclip-normal-clipping) computed on the GTE, which we can hook into.
 
-**Fix Broken Culling option**
+We have two strategies for getting the backfacing polys.
 
-However some games (eg. Ape Escape) vary the sign they require for the cull test.
-Since we can't know what sign they expect, we can't set it to the correct one.
-In this case, we use a different strategy: capture once with normal NCLIP, rewind via save state, then capture again with reveresed NCLIP.
-The second "exposure" should get anything missed by the first, and we can put them together to get the whole shot.
-In principle, this fixes any game which determines culling solely from the sign of NCLIP.
+* **Disable Culling option**
 
-![](imgs/culling-ape-escape-example.jpg)
+  In the simple case, we just force NCLIP to be positive.
+  _Most_ games treat a positive NCLIP as forward-facing, so this tricks the game into thinking all polys are forward-facing and thus disables culling.
 
-To prevent the player from moving in between the two exposures, which could misalign them, we also need to disable controller input while capturing in this mode.
-Think of it like sitting still for a photograph.
+* **Capture Front & Back option**
+
+  However some games (eg. Ape Escape) vary the sign they require for the cull test.
+  Since we can't know what sign they expect, we can't set it to the correct one.
+  In this case, we have a different strategy: capture once with normal NCLIP, rewind via save state, then capture again with reveresed NCLIP.
+  The second "exposure" should get any polys missed by the first, and we can put them together to get the whole shot.
+  In principle, this fixes any game which determines culling solely from the sign of NCLIP.
+
+  ![](imgs/culling-ape-escape-example.jpg)
+
+  To prevent the player from moving in between the two exposures, which could misalign them, we also need to disable controller input while capturing in this mode.
+  Think of it like sitting still for a photograph.
 
 ### Unsolved Problem: 2D "litter"
 
@@ -96,6 +100,7 @@ EXAMPLE: Digimon World 2
 SOLUTION:
 Use PGXP.
 PGXP is an enhancement for PlayStation emulation that ferries high-precision screen-space coordinates and depth info from the GTE to the GPU, where it's used for enhanced rendering.
-It already has a mature system for tracking GTE ouputs as they move through the CPU. We can take over its pipeline, inject our 3D verts in the GTE, and read them back out in the GPU.
+It already has a mature system for tracking the GTE ouputs as they move through game code.
+We can take over this pipeline, inject our 3D verts in the GTE, and read them back out in the GPU.
 
 TODO: investigate cases where this doesn't work

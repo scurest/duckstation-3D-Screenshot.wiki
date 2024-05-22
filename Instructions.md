@@ -53,9 +53,9 @@ Turn on **Use PGXP** to use it.
 ## Using the Freecam
 
 A freecam is included to pan around the scene, zoom out to get more in view, etc.
+This is important because generally _only things that are on-screen when you take the shot will be included in the screenshot_!
 
 From the top menu, pick **3D Screenshot** ‣ **Show Freecam** to show its window.
-(Move it if it's underneath the "3D Screenshot" window.)
-Tick the **Enabled** box, then use the sliders to adjust the camera position and rotation.
+Ensure **Enabled** is checked, then use the sliders to adjust the camera position and rotation.
 
 ![](imgs/instructions-freecam-window.png)
