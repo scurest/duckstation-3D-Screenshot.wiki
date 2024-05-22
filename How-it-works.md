@@ -31,15 +31,30 @@ The 2D positions are completely screwed up, but remember, we only use those as k
 The 2D positions never go into the OBJ file.
 So we can screw up the 2D frame as much as we want as long as we gets lots of good 3D information out of it.
 
-### Solved Problem: Culling
+### Solved Problem: Backface Culling
+
+**Disable Culling option**
 
 Normally polys which are back-facing or zero-size in screen space are culled before they ever make it to the GPU.
 This means 3D screenshots would only contain the camera-facing side of the scene.
 
 ![](imgs/backfaces-culled-example.jpg)
 
-Fortunately determination of whether a poly is back-facing or zero-size is made using the sign of a determinant computed on the GTE.
-So we can hook into this computation and force it to always be positive.
+The actual cull test is done by game code, but fortunately it is based on the sign of a determinant computed on the GTE (NCLIP operation).
+Most games cull when this sign is non-positive, so we can disable culling by hooking into this computation and forcing the sign to +.
+
+**Fix Broken Culling option**
+
+However some games (eg. Ape Escape) vary the sign they require for the cull test.
+Since we can't know what sign they expect, we can't set it to the correct one.
+In this case, we use a different strategy: capture once with normal NCLIP, rewind via save state, then capture again with reveresed NCLIP.
+The second "exposure" should get anything missed by the first, and we can put them together to get the whole shot.
+In principle, this fixes any game which determines culling solely from the sign of NCLIP.
+
+![](imgs/culling-ape-escape-example.jpg)
+
+To prevent the player from moving in between the two exposures, which could misalign them, we also need to disable controller input while capturing in this mode.
+Think of it like sitting still for a photograph.
 
 ### Unsolved Problem: 2D "litter"
 
@@ -71,6 +86,16 @@ TODO: examples
 
 PROGNOSIS: No conceptual obstacles, just a pain to implement.
 
-### Unsolved Problem: GTE outputs and GPU inputs "out of phase"
+### Partially Solved Problem: GTE outputs and GPU inputs "out of phase"
 
-TODO
+Sometimes game code will apply additional transform the 2D vertices in between the GTE and the GPU.
+This prevents us from recognizing the 3D vert the 2D coordinate came from, resulting in missing or incorrect polys.
+
+EXAMPLE: Digimon World 2
+
+SOLUTION:
+Use PGXP.
+PGXP is an enhancement for PlayStation emulation that ferries high-precision screen-space coordinates and depth info from the GTE to the GPU, where it's used for enhanced rendering.
+It already has a mature system for tracking GTE ouputs as they move through the CPU. We can take over its pipeline, inject our 3D verts in the GTE, and read them back out in the GPU.
+
+TODO: investigate cases where this doesn't work
