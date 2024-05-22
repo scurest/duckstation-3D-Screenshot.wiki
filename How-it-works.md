@@ -49,10 +49,11 @@ We have two strategies for getting the backfacing polys.
 
 * **Capture Front & Back option**
 
-  However some games (eg. Ape Escape) vary the sign they require for the cull test.
+  However some games, like Ape Escape, vary the sign they require for the cull test.
   Since we can't know what sign they expect, we can't set it to the correct one.
-  In this case, we have a different strategy: capture once with normal NCLIP, rewind via save state, then capture again with reveresed NCLIP.
+  In this case, we have a different strategy: capture once with normal NCLIP, rewind via save state, then capture again with reversed NCLIP.
   The second "exposure" should get any polys missed by the first, and we can put them together to get the whole shot.
+
   In principle, this fixes any game which determines culling solely from the sign of NCLIP.
 
   ![](imgs/culling-ape-escape-example.jpg)
