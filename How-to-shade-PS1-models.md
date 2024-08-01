@@ -22,7 +22,7 @@ Vertex colors above this will brighten the texture; colors below it will darken 
 
 Note that this is different than the more common `TextureColor * VertexColor` formula, which only allows darkening.
 
-(Note: If using a linear-light color space (Blender), use `4.6325 * TextureColor * VertexColor` instead.)
+(Note: If using a linear-light color space instead of sRGB (like Blender), use `4.6325 * TextureColor * VertexColor` instead.)
 
 ## Semitransparency
 
