@@ -28,7 +28,7 @@ Note that this is different than the more common `TextureColor * VertexColor` fo
 
 Semitransparency is a feature where the color of the fragment being drawn, the foreground `F`, is combined with the color of the background behind it, `B`, instead of simply replacing it.
 
-There are four semitransparency modes:
+There are four semitransparency modes which use different formulas for the color of the resulting pixel:
 
 * **B/2 + F/2**
 
