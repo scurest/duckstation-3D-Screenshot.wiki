@@ -93,7 +93,7 @@ PROGNOSIS: No conceptual obstacles, just a pain to implement.
 
 ### Partially Solved Problem: GTE outputs and GPU inputs "out of phase"
 
-Sometimes game code will apply additional transform the 2D vertices in between the GTE and the GPU.
+Sometimes game code will apply additional transforms to the 2D vertices after they come out of the GTE.
 This prevents us from recognizing the 3D vert the 2D coordinate came from, resulting in missing or incorrect polys.
 
 EXAMPLE: Digimon World 2
@@ -101,7 +101,7 @@ EXAMPLE: Digimon World 2
 SOLUTION:
 Use PGXP.
 PGXP is an enhancement for PlayStation emulation that ferries high-precision screen-space coordinates and depth info from the GTE to the GPU, where it's used for enhanced rendering.
-It already has a mature system for tracking the GTE ouputs as they move through game code.
+It already has a mature system for tracking the GTE outputs as they move through game code.
 We can take over this pipeline, inject our 3D verts in the GTE, and read them back out in the GPU.
 
 TODO: investigate cases where this doesn't work
