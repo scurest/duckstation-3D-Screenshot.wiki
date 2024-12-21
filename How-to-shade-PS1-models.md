@@ -12,7 +12,7 @@ Polys can be either textured or untextured.
 For textured polys, the vertex color is combined with the texture color using the component-wise formula
 
 ```
-2 * TextureColor * VertexColor
+2.0 * TextureColor * VertexColor
 ```
 
 The vertex color #808080 is "fully bright" in the sense that it does not change the texture color.
@@ -22,7 +22,7 @@ Vertex colors above this will brighten the texture; colors below it will darken 
 
 Note that this is different than the more common `TextureColor * VertexColor` formula, which only allows darkening.
 
-(Note: If using a linear-light color space instead of sRGB (like Blender), use `4.6325 * TextureColor * VertexColor` instead.)
+(Note: If using a linear-light color space instead of sRGB (like Blender does), use `4.6325 * TextureColor * VertexColor` instead.)
 
 ## Semitransparency
 
